@@ -1,0 +1,44 @@
+<!--Frontend pages generated with AI  -->
+<div class="card shadow-sm p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-start">
+    <div>
+      <h1 class="display-5 fw-bold"><%= @restaurant.name %></h1>
+      <p class="text-muted"><%= @restaurant.category.capitalize %></p>
+    </div>
+    <span class="badge bg-info text-dark p-2"><%= @restaurant.phone_number %></span>
+  </div>
+
+  <p class="fs-5 mt-2">
+    <i class="fas fa-map-marker-alt"></i> <%= @restaurant.address %>
+  </p>
+</div>
+
+<hr>
+
+<div class="mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Reviews</h3>
+    <%= link_to "Write a review", new_restaurant_review_path(@restaurant), class: "btn btn-outline-primary" %>
+  </div>
+
+  <% if @restaurant.reviews.any? %>
+    <ul class="list-group">
+      <% @restaurant.reviews.each do |review| %>
+        <li class="list-group-item shadow-none border-bottom p-3">
+          <div class="d-flex justify-content-between">
+            <p class="mb-1 fw-bold fs-5 text-warning">
+              <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
+            </p>
+          </div>
+          <p class="mb-0 text-secondary italic">"<%= review.content %>"</p>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-muted">No reviews yet. Be the first to write one!</p>
+  <% end %>
+</div>
+
+<div class="mt-5">
+  <%= link_to "Back to all restaurants", restaurants_path, class: "btn btn-link text-decoration-none" %>
+</div>
